@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부산진여자고등학교 | 우리들의 산정 이야기</title>
+<style>
+:root{
+  --pink:#f5b9cf; --pink-deep:#dc7fa5; --cream:#fffaf3;
+  --blue:#c9e7f3; --mint:#d9eee5; --ink:#51444a; --muted:#8b7c82;
+  --white:#fff; --line:#f0e5e5; --shadow:0 12px 34px rgba(119,83,99,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(255,250,243,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;letter-spacing:-.04em;color:#bd668b;font-size:18px}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.12em}
+nav{display:flex;gap:22px;font-size:13px;font-weight:700;color:#786871}
+nav a:hover{color:var(--pink-deep)}
+.menu-btn{display:none;border:0;background:var(--pink);border-radius:12px;padding:8px 12px;color:#653c50}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.hero{padding:72px 0 56px;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.eyebrow{display:inline-block;background:#ffe5ee;color:#b65e83;padding:7px 13px;border-radius:99px;font-size:12px;font-weight:800}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.12;letter-spacing:-.07em;margin:18px 0}
+h1 em{font-style:normal;color:var(--pink-deep)}
+.lead{font-size:16px;color:#806f77;max-width:510px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:14px;font-weight:800;font-size:13px;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--pink-deep);color:white;box-shadow:0 8px 18px #dc7fa533}
+.btn.light{background:white;border-color:var(--line)}
+.hero-art{min-height:330px;border-radius:38px;background:linear-gradient(145deg,#f8d7e4,#d9edf4);position:relative;display:grid;place-items:center;box-shadow:var(--shadow);overflow:hidden}
+.sun{position:absolute;width:180px;height:180px;border-radius:50%;background:#fff6d9;top:25px;right:30px;opacity:.9}
+.school-card{position:relative;background:#fffdf9;border:3px solid white;border-radius:24px;padding:28px 24px 22px;width:min(78%,330px);text-align:center;box-shadow:0 18px 35px #80566a20;transform:rotate(-3deg)}
+.school-icon{font-size:70px;line-height:1.2}
+.school-card strong{display:block;font-size:22px;color:#bd668b;letter-spacing:-.05em}
+.school-card span{font-size:11px;color:#9a858e}
+.spark{position:absolute;font-size:28px;color:white}
+.s1{top:55px;left:35px}.s2{right:30px;bottom:45px}.s3{left:55px;bottom:55px}
+section{padding:54px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.kicker{font-size:11px;color:var(--pink-deep);font-weight:900;letter-spacing:.15em}
+h2{font-size:30px;letter-spacing:-.06em;margin:4px 0}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.card .emoji{font-size:30px}
+.card h3{font-size:17px;margin:10px 0 5px}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.about{background:#fff2f6;border-radius:30px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.about-note{background:white;border-radius:22px;padding:24px;border:1px dashed #e8b5c9}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{background:#fff;border:1px solid #f0d9e2;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:700;color:#9b6680}
+.feature{background:#f0f8fb;border-radius:28px;padding:30px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.feature-item{background:#fff;border-radius:18px;padding:18px}
+.feature-item b{display:block;margin-bottom:4px}
+.feature-item span{font-size:12px;color:var(--muted)}
+.notice{background:#fff8df;border:1px solid #f3e8bb;border-radius:20px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.notice p{margin:4px 0 0;font-size:12px;color:#8d8064}
+footer{margin-top:45px;background:#574a52;color:#fff5f8;padding:32px 0;font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:4px 0;color:#e5d4dc}
+.small{font-size:11px;color:#a99aa1}
+@media(max-width:760px){
+ nav{display:none;position:absolute;top:60px;left:0;right:0;background:var(--cream);padding:18px 24px;flex-direction:column;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}.menu-btn{display:block}
+ .hero{padding-top:42px}.hero-inner{grid-template-columns:1fr}.hero-art{min-height:270px}
+ .grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;padding:22px}
+ .section-head{display:block}.feature-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#home">부산진여자고등학교<small>BUSANJIN GIRLS' HIGH SCHOOL</small></a>
+    <button class="menu-btn" aria-label="메뉴 열기" onclick="document.querySelector('nav').classList.toggle('open')">MENU ☰</button>
+    <nav>
+      <a href="#about">학교 소개</a><a href="#campus">학교 공간</a><a href="#life">학교생활</a><a href="#guide">학교 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">♡ 반가워요, 부산진여고에 오신 걸 환영해요</span>
+        <h1>오늘의 우리,<br><em>내일의 가능성</em>을<br>피우는 곳</h1>
+        <p class="lead">배움과 도전, 소중한 추억이 함께하는 부산진여자고등학교. 우리 학교의 이야기를 천천히 둘러보세요!</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">학교 알아보기 →</a>
+          <a class="btn light" href="#life">학교생활 구경하기</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="학교를 상징하는 일러스트 영역">
+        <div class="sun"></div><span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span>
+        <div class="school-card"><div class="school-icon">🏫</div><strong>우리의 산정 이야기</strong><span>GROW · DREAM · SHINE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">ABOUT OUR SCHOOL</div><h2>부산진여고를 소개해요</h2><p class="sub">학교의 역사와 교육 방향, 상징을 만나보세요.</p></div></div>
+      <div class="about">
+        <div><h2>우리 학교가<br>궁금한가요?</h2><p class="sub">부산진여자고등학교의 공식 학교 소개를 바탕으로 학교의 발자취와 교육 목표, 학교 상징 등을 소개하는 공간이에요.</p>
+          <div class="pills"><span class="pill">학교 연혁</span><span class="pill">교육 목표</span><span class="pill">학교 상징</span></div>
+        </div>
+        <div class="about-note"><div class="emoji">🌷</div><h3>학교의 이야기를 채워주세요</h3><p class="sub">이곳에 학교장 인사말이나 동아리에서 선정한 대표 소개 문구를 넣으면 좋아요. 공식 자료를 확인한 뒤 정확한 내용으로 수정해 주세요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="campus">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">CAMPUS TOUR</div><h2>우리 학교 곳곳</h2><p class="sub">사진을 넣으면 학교 공간을 더 생생하게 소개할 수 있어요.</p></div></div>
+      <div class="grid">
+        <article class="card"><div class="emoji">📚</div><h3>서휴림 도서관</h3><p>책과 함께 쉬어 가며 새로운 생각을 만나는 공간.</p></article>
+        <article class="card"><div class="emoji">🌿</div><h3>배움의 공간</h3><p>교실과 특별실 등 우리 학교의 학습 공간을 소개해요.</p></article>
+        <article class="card"><div class="emoji">🧭</div><h3>교실 배치도</h3><p>처음 방문하는 사람도 쉽게 학교를 둘러볼 수 있도록 안내해요.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="life">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">SCHOOL LIFE</div><h2>우리들의 학교생활</h2><p class="sub">수업 밖에서도 반짝이는 부산진여고의 하루!</p></div></div>
+      <div class="feature">
+        <div class="feature-grid">
+          <div class="feature-item"><b>🎨 동아리 활동</b><span>다양한 관심사를 나누고 함께 성장하는 시간</span></div>
+          <div class="feature-item"><b>🎉 학교 행사</b><span>축제와 체육 행사 등 기억에 남는 순간</span></div>
+          <div class="feature-item"><b>🏅 학생들의 성과</b><span>학생들의 도전과 수상 소식 소개</span></div>
+          <div class="feature-item"><b>📸 산정 갤러리</b><span>학교의 즐거운 순간을 사진으로 기록</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">SCHOOL GUIDE</div><h2>방문 전 확인해요</h2><p class="sub">정확한 최신 정보는 학교 공식 홈페이지에서 확인해 주세요.</p></div></div>
+      <div class="notice">
+        <div><b>📍 부산광역시 부산진구 양정로 48</b><p>교무실 1599-5789 · 행정실 051-668-9304</p></div>
+        <a class="btn primary" href="https://school.busanedu.net/busanjin-h/main.do" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><div><b>부산진여자고등학교 홍보 페이지</b><p>우리 학교의 매력을 소개하는 학생 제작 시안입니다.</p></div><div class="small">※ 공식 학교 홈페이지가 아닌 홍보용 시안입니다.<br>학교 승인 및 자료 확인 후 공개해 주세요.</div></div></footer>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
